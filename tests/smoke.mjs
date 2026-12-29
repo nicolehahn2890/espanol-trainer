@@ -73,6 +73,10 @@ try {
   await page.goto(indexUrl);
   await page.waitForTimeout(400);
   ok(darkErrors.length === 0, 'Dark Mode lädt ohne JS-Fehler');
+  ok(await page.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'Auto folgt dem Gerät (dunkel)');
+  await page.evaluate(() => window.setTheme('light'));
+  ok(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()) === '#fdeef7', 'Umschalter «Hell» übersteuert das dunkle Gerät');
+  await page.evaluate(() => window.setTheme('auto'));
   await ctx.close();
 } finally {
   await browser.close();

@@ -8,6 +8,15 @@
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Español">
 <meta name="theme-color" content="#fdeef7">
+<script>
+/* Darstellung: 'auto' (Gerät), 'light' oder 'dark'. Gemeinsamer Schlüssel mit der Español Akademie. */
+(function(){var mq=window.matchMedia('(prefers-color-scheme: dark)');
+function apply(){var p='auto';try{p=localStorage.getItem('espanol_theme')||'auto';}catch(e){}
+var t=p==='auto'?(mq.matches?'dark':'light'):p;document.documentElement.dataset.theme=t;
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#2a1b3d':'#fdeef7';}
+window.applyTheme=apply;window.setTheme=function(p){try{localStorage.setItem('espanol_theme',p);}catch(e){}apply();};
+mq.addEventListener('change',apply);apply();})();
+</script>
 <style>
 /* ============================================================
    Español Trainer C1 — Pixel-Art Design ("Español Akademie")
@@ -91,8 +100,8 @@
 }
 
 /* ============ DARK MODE (Pixel-Variante) ============ */
-@media (prefers-color-scheme: dark) {
-  :root {
+@media all {
+  :root[data-theme="dark"] {
     --bg:        #2a1b3d;
     --bg-2:      #241733;
     --card:      #36254f;
@@ -128,8 +137,8 @@ body {
   min-height: 100vh;
   position: relative;
 }
-@media (prefers-color-scheme: dark) {
-  body {
+@media all {
+  [data-theme="dark"] body {
     background-image:
       url('bg-tile-dark.png'),
       linear-gradient(180deg, #33214a 0%, #2a1b3d 45%, #221733 100%);
@@ -149,7 +158,7 @@ body::before {
   -webkit-mask-image: linear-gradient(180deg, #000, transparent);
           mask-image: linear-gradient(180deg, #000, transparent);
 }
-@media (prefers-color-scheme: dark) { body::before { opacity: .30; } }
+[data-theme="dark"] body::before { opacity: .30; }
 
 h1, h2, h3, h4 { font-family: var(--font-display); color: var(--ink); font-weight: 400; letter-spacing: .01em; }
 
@@ -158,7 +167,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); color: var(--ink); font-weigh
 .progress-label {
   text-shadow: -1px 0 #fff, 1px 0 #fff, 0 -1px #fff, 0 1px #fff;
 }
-@media (prefers-color-scheme: dark) { .progress-label { text-shadow: none; } }
+[data-theme="dark"] .progress-label { text-shadow: none; }
 
 ::selection { background: var(--pink); color: var(--on-accent); }
 
@@ -377,6 +386,14 @@ select:focus { outline: none; }
 }
 .stats-reset:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow); color: var(--err-ink); }
 .stats-reset:active { transform: translate(2px,2px); box-shadow: var(--shadow-press); }
+.theme-switch { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.9rem; flex-wrap: wrap; }
+.theme-label { font-size: 0.8rem; font-weight: 700; color: var(--ink2); margin-right: 0.2rem; }
+.theme-btn {
+  background: var(--card); border: var(--border-pixel-thin); color: var(--ink);
+  font-family: var(--font-body); font-weight: 700; font-size: 0.8rem;
+  padding: 0.4rem 0.65rem; cursor: pointer; box-shadow: var(--shadow-sm);
+}
+.theme-btn.active { background: var(--pink); color: var(--on-accent); }
 
 /* ============ TOAST & KONFETTI ============ */
 .toast {
@@ -836,6 +853,12 @@ input[type="text"].is-wrong { background: var(--err-bg); animation: shake 0.4s s
       <div class="streak">📅 Übungstage in Folge: <span class="streak-val" id="sDays">0</span></div>
       <div class="tense-stats" id="tenseStats"></div>
       <button class="stats-reset" id="statsReset">Statistik zurücksetzen</button>
+      <div class="theme-switch" role="group" aria-label="Darstellung">
+        <span class="theme-label">Darstellung</span>
+        <button class="theme-btn" data-theme="auto">Auto</button>
+        <button class="theme-btn" data-theme="light">Hell</button>
+        <button class="theme-btn" data-theme="dark">Dunkel</button>
+      </div>
     </div>
   </aside>
 
@@ -2854,12 +2877,16 @@ function bindEvents() {
   });
 }
 
-// theme-color (iOS Statusleiste) an Hell-/Dunkelmodus anpassen
-const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
-function syncThemeColor() {
-  document.querySelector('meta[name="theme-color"]').content = darkMq.matches ? '#2a1b3d' : '#fdeef7';
+// theme-color und Hell/Dunkel regelt das Skript im <head> (applyTheme / setTheme)
+function syncThemeColor() { window.applyTheme(); }
+function renderThemeSwitch() {
+  let pref = 'auto'; try { pref = localStorage.getItem('espanol_theme') || 'auto'; } catch (e) {}
+  document.querySelectorAll('.theme-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.theme === pref);
+    b.onclick = () => { window.setTheme(b.dataset.theme); renderThemeSwitch(); };
+  });
 }
-darkMq.addEventListener('change', syncThemeColor);
+renderThemeSwitch();
 
 document.addEventListener('DOMContentLoaded', init);
 
