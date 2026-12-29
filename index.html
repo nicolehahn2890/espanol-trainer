@@ -386,6 +386,14 @@ select:focus { outline: none; }
 }
 .stats-reset:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow); color: var(--err-ink); }
 .stats-reset:active { transform: translate(2px,2px); box-shadow: var(--shadow-press); }
+.logo { position: relative; }
+.theme-quick {
+  position: absolute; top: 0; right: 0;
+  width: 40px; height: 40px; cursor: pointer;
+  background: var(--card); color: var(--ink); border: var(--border-pixel-thin); box-shadow: var(--shadow-sm);
+  font-size: 1.15rem; line-height: 1; font-weight: 700;
+}
+.theme-quick:active { transform: translate(2px,2px); box-shadow: var(--shadow-press); }
 .theme-switch { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.9rem; flex-wrap: wrap; }
 .theme-label { font-size: 0.8rem; font-weight: 700; color: var(--ink2); margin-right: 0.2rem; }
 .theme-btn {
@@ -795,6 +803,7 @@ input[type="text"].is-wrong { background: var(--err-bg); animation: shake 0.4s s
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="logo">
+      <button class="theme-quick" id="themeQuick" aria-label="Darstellung wechseln: Auto, Hell, Dunkel" title="Hell / Dunkel">◐</button>
       <div class="logo-icon">
         <img src="logo-rainbow-tile.png" alt="Español Trainer" width="72" height="72">
       </div>
@@ -2887,6 +2896,12 @@ function renderThemeSwitch() {
   });
 }
 renderThemeSwitch();
+document.getElementById('themeQuick').onclick = () => {
+  let pref = 'auto'; try { pref = localStorage.getItem('espanol_theme') || 'auto'; } catch (e) {}
+  const next = { auto: 'light', light: 'dark', dark: 'auto' }[pref] || 'auto';
+  window.setTheme(next); renderThemeSwitch();
+  showToast('Darstellung: ' + { auto: 'Automatisch (wie Gerät)', light: 'Hell', dark: 'Dunkel' }[next]);
+};
 
 document.addEventListener('DOMContentLoaded', init);
 
