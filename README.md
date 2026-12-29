@@ -16,7 +16,7 @@ Eine kleine Web-App zum Üben spanischer **Verbkonjugationen** auf C1-Niveau —
 - **Vollständige Konjugationstabelle** zu jedem Verb über alle Zeitformen
 - **Fortschritt & Motivation**: XP-/Level-System, Trefferquoten-Ring, Statistik pro Zeitform, Tages-Streak sowie Konfetti & Glückwunsch-Toasts bei Meilensteinen
 - **Filter** nach Verbtyp (alle / nur regelmäßige / nur unregelmäßige) und nach Zeitform
-- **Kawaii-Pixel-Art-Design** („Español Akademie"): Pastell-Regenbogen-Palette, eckige Ecken, chunky Trauben-Outlines mit harten Offset-Schatten, Pixel-Fonts (Pixelify Sans + Press Start 2P) und Konfetti-Hintergrund
+- **Pixel-Design, aber gut lesbar** (gemeinsames Design-System mit der Español Akademie): Pastell-Regenbogen-Palette, eckige Ecken, chunky Trauben-Outlines mit harten Offset-Schatten und Konfetti-Hintergrund — Verben und Eingaben in der klaren Leseschrift Atkinson Hyperlegible, Überschriften und Knöpfe in der Pixelschrift Jersey 20. Schriften liegen lokal in `fonts/`, die App lädt nichts von fremden Servern
 - **Dark Mode** (folgt automatisch der Systemeinstellung)
 - **Persistenz**: Statistik, Level und Einstellungen werden lokal im Browser gespeichert (`localStorage`) und überstehen Neustarts
 
