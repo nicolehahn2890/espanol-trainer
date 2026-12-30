@@ -21,7 +21,8 @@ const { chromium } = await import(PW);
 
 const fails = [];
 const ok = (cond, msg) => { if (!cond) fails.push(msg); else console.log('  ✓ ' + msg); };
-const isExpectedErr = e => /fonts\.(googleapis|gstatic)/.test(e) || /Failed to load resource/.test(e);
+// Schriften liegen lokal in fonts/ — es gibt keine erwarteten Ladefehler mehr.
+const isExpectedErr = () => false;
 
 const browser = await chromium.launch();
 try {
