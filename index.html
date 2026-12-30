@@ -15,7 +15,7 @@ function apply(){var p='auto';try{p=localStorage.getItem('espanol_theme')||'auto
 var t=p==='auto'?(mq.matches?'dark':'light'):p;document.documentElement.dataset.theme=t;
 var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#2a1b3d':'#fdeef7';}
 window.applyTheme=apply;window.setTheme=function(p){try{localStorage.setItem('espanol_theme',p);}catch(e){}apply();};
-mq.addEventListener('change',apply);apply();})();
+if(mq.addEventListener)mq.addEventListener('change',apply);else if(mq.addListener)mq.addListener(apply);apply();})();
 </script>
 <style>
 /* ============================================================
